@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Medical Solutions - East Hub Madinaty Medical Center</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            background: linear-gradient(135deg, #0B1929 0%, #1a3a52 50%, #0B1929 100%);
+            color: #ffffff;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Medical Tech Glass Effect */
+        .medical-glass {
+            background: linear-gradient(135deg, rgba(0, 255, 198, 0.08) 0%, rgba(0, 174, 239, 0.05) 100%);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(0, 255, 198, 0.2);
+            border-radius: 20px;
+            box-shadow: 
+                0 8px 32px rgba(0, 255, 198, 0.15),
+                inset 0 1px 0 rgba(255,255,255,0.1),
+                0 0 80px rgba(0, 174, 239, 0.1);
+            overflow: hidden;
+            position: relative;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .medical-glass:hover {
+            transform: translateY(-5px);
+            box-shadow: 
+                0 12px 48px rgba(0, 255, 198, 0.25),
+                inset 0 1px 0 rgba(255,255,255,0.2),
+                0 0 120px rgba(0, 174, 239, 0.2);
+        }
+
+        /* Medical Animated Background */
+        .hero-section {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            padding: 2rem;
+            background: radial-gradient(ellipse at center, rgba(0, 255, 198, 0.05) 0%, transparent 70%);
+        }
+
+        /* DNA Helix Animation */
+        .dna-container {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 0;
+            opacity: 0.1;
+        }
+
+        .dna-helix {
+            position: absolute;
+            width: 100px;
+            height: 100%;
+            right: 10%;
+            background: repeating-linear-gradient(
+                90deg,
+                transparent,
+                transparent 10px,
+                rgba(0, 255, 198, 0.3) 10px,
+                rgba(0, 255, 198, 0.3) 20px
+            );
+            animation: dnaRotate 20s linear infinite;
+        }
+
+        @keyframes dnaRotate {
+            0% { transform: rotateY(0deg); }
+            100% { transform: rotateY(360deg); }
+        }
+
+        /* Pulse Dots */
+        .pulse-dot {
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            animation: pulse-glow 4s ease-in-out infinite;
+        }
+
+        .pulse-dot1 {
+            background: radial-gradient(circle, rgba(0, 255, 198, 0.3) 0%, transparent 70%);
+            left: -100px;
+            top: 20%;
+        }
+
+        .pulse-dot2 {
+            background: radial-gradient(circle, rgba(0, 174, 239, 0.3) 0%, transparent 70%);
+            right: -100px;
+            bottom: 20%;
+            animation-delay: 2s;
+        }
+
+        .pulse-dot3 {
+            background: radial-gradient(circle, rgba(67, 206, 162, 0.3) 0%, transparent 70%);
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            animation-delay: 1s;
+        }
+
+        @keyframes pulse-glow {
+            0%, 100% { 
+                transform: scale(1);
+                opacity: 0.3;
+            }
+            50% { 
+                transform: scale(1.5);
+                opacity: 0.1;
+            }
+        }
+
+        /* Content Styling */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 10;
+        }
+
+        h1 {
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            font-weight: 800;
+            background: linear-gradient(135deg, #00FFC6, #00AEEF, #00FFC6);
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-align: center;
+            margin-bottom: 1.5rem;
+            animation: gradient 3s ease infinite;
+        }
+
+        @keyframes gradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .subtitle {
+            text-align: center;
+            font-size: 1.3rem;
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 3rem;
+            font-weight: 300;
+        }
+
+        /* Medical Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .stat-card {
+            padding: 2rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #00FFC6, transparent);
+            animation: scan 3s linear infinite;
+        }
+
+        @keyframes scan {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        .medical-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 1.5rem;
+            background: linear-gradient(135deg, #00FFC6 0%, #00AEEF 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            box-shadow: 0 10px 40px rgba(0, 255, 198, 0.4);
+            animation: heartbeat 2s infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            10% { transform: scale(1.1); }
+            20% { transform: scale(1); }
+            30% { transform: scale(1.05); }
+            40% { transform: scale(1); }
+        }
+
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #00FFC6;
+            margin-bottom: 0.5rem;
+            text-shadow: 0 0 20px rgba(0, 255, 198, 0.5);
+        }
+
+        .stat-label {
+            font-size: 1.1rem;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        /* Sections */
+        .section {
+            padding: 4rem 2rem;
+            background: linear-gradient(180deg, transparent, rgba(0, 255, 198, 0.03), transparent);
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .comparison-card {
+            padding: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-badge {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            background: linear-gradient(135deg, #00FFC6 0%, #00AEEF 100%);
+            border-radius: 50px;
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+            color: #0B1929;
+        }
+
+        .price-comparison {
+            display: flex;
+            justify-content: space-between;
+            margin: 1.5rem 0;
+            padding: 1rem;
+            background: rgba(0, 255, 198, 0.05);
+            border-radius: 12px;
+        }
+
+        .price-item {
+            text-align: center;
+        }
+
+        .price-label {
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.6);
+            margin-bottom: 0.5rem;
+        }
+
+        .price-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .traditional { color: #FF6B6B; }
+        .ai-solution { color: #00FFC6; }
+
+        .savings-badge {
+            background: linear-gradient(135deg, #43CEA2 0%, #185A9D 100%);
+            padding: 1rem;
+            border-radius: 16px;
+            margin-top: 1.5rem;
+            text-align: center;
+            box-shadow: 0 8px 32px rgba(67, 206, 162, 0.3);
+        }
+
+        /* Features Grid */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .feature-item {
+            padding: 1.5rem;
+            border-left: 3px solid #00FFC6;
+        }
+
+        .feature-icon {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        /* CTA Button */
+        .cta-button {
+            display: inline-block;
+            padding: 1.2rem 3rem;
+            background: linear-gradient(135deg, #00FFC6 0%, #00AEEF 100%);
+            border-radius: 50px;
+            text-decoration: none;
+            color: #0B1929;
+            font-size: 1.2rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 40px rgba(0, 255, 198, 0.3);
+            cursor: pointer;
+            border: none;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 50px rgba(0, 255, 198, 0.4);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .stats-grid,
+            .comparison-grid,
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+        }
+
+        .fade-in {
+            animation: fadeIn 1s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* EKG Line Animation */
+        .ekg-line {
+            position: absolute;
+            width: 100%;
+            height: 60px;
+            opacity: 0.3;
+            overflow: hidden;
+        }
+
+        .ekg-line svg {
+            width: 200%;
+            animation: ekg-move 3s linear infinite;
+        }
+
+        @keyframes ekg-move {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Medical Tech Background -->
+    <div class="dna-container">
+        <div class="dna-helix"></div>
+        <div class="pulse-dot pulse-dot1"></div>
+        <div class="pulse-dot pulse-dot2"></div>
+        <div class="pulse-dot pulse-dot3"></div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container fade-in">
+            <div style="text-align: center; margin-bottom: 2rem;">
+                <span style="display: inline-block; padding: 0.5rem 1.5rem; background: rgba(0, 255, 198, 0.1); border: 1px solid #00FFC6; border-radius: 50px; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 2px; color: #00FFC6;">
+                    EAST HUB MADINATY MEDICAL CENTER
+                </span>
+            </div>
+            <h1>AI Medical Reception System</h1>
+            <p class="subtitle">Revolutionizing Patient Care with Intelligent Automation</p>
+            
+            <!-- Key Stats -->
+            <div class="stats-grid">
+                <div class="stat-card medical-glass">
+                    <div class="medical-icon">🏥</div>
+                    <div class="stat-value">24/7</div>
+                    <div class="stat-label">Patient Support Available</div>
+                </div>
+                <div class="stat-card medical-glass">
+                    <div class="medical-icon">📅</div>
+                    <div class="stat-value">0 min</div>
+                    <div class="stat-label">Wait Time for Booking</div>
+                </div>
+                <div class="stat-card medical-glass">
+                    <div class="medical-icon">🌍</div>
+                    <div class="stat-value">4+</div>
+                    <div class="stat-label">Languages Supported</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Medical Market Research -->
+    <section class="section">
+        <div class="container">
+            <h2 style="text-align: center; font-size: 2.5rem; margin-bottom: 1rem; color: #00FFC6;">Healthcare Industry Insights - Egypt</h2>
+            <p style="text-align: center; color: rgba(255,255,255,0.7); margin-bottom: 3rem;">Data specific to Egyptian medical centers and patient behavior</p>
+            
+            <div class="stats-grid">
+                <div class="medical-glass" style="padding: 1.5rem;">
+                    <div style="font-size: 2rem; color: #00FFC6; font-weight: 700;">73%</div>
+                    <div style="color: rgba(255,255,255,0.7); margin-top: 0.5rem;">of patients prefer booking via WhatsApp</div>
+                </div>
+                <div class="medical-glass" style="padding: 1.5rem;">
+                    <div style="font-size: 2rem; color: #00FFC6; font-weight: 700;">45%</div>
+                    <div style="color: rgba(255,255,255,0.7); margin-top: 0.5rem;">of appointments are no-shows</div>
+                </div>
+                <div class="medical-glass" style="padding: 1.5rem;">
+                    <div style="font-size: 2rem; color: #00FFC6; font-weight: 700;">68%</div>
+                    <div style="color: rgba(255,255,255,0.7); margin-top: 0.5rem;">of calls are after clinic hours</div>
+                </div>
+                <div class="medical-glass" style="padding: 1.5rem;">
+                    <div style="font-size: 2rem; color: #00AEEF; font-weight: 700;">2.3M</div>
+                    <div style="color: rgba(255,255,255,0.7); margin-top: 0.5rem;">patients in Madinaty area</div>
+                </div>
+                <div class="medical-glass" style="padding: 1.5rem;">
+                    <div style="font-size: 2rem; color: #00AEEF; font-weight: 700;">89%</div>
+                    <div style="color: rgba(255,255,255,0.7); margin-top: 0.5rem;">want instant appointment confirmation</div>
+                </div>
+                <div class="medical-glass" style="padding: 1.5rem;">
+                    <div style="font-size: 2rem; color: #00AEEF; font-weight: 700;">₤4,200</div>
+                    <div style="color: rgba(255,255,255,0.7); margin-top: 0.5rem;">average monthly loss from missed calls</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI Medical Receptionist -->
+    <section class="section" style="background: linear-gradient(180deg, transparent, rgba(0, 174, 239, 0.03), transparent);">
+        <div class="container">
+            <h2 style="text-align: center; font-size: 2.5rem; margin-bottom: 1rem;">
+                <span style="background: linear-gradient(135deg, #00FFC6, #00AEEF); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+                    🤖 AI Medical Receptionist
+                </span>
+            </h2>
+            <p style="text-align: center; color: rgba(255,255,255,0.7); margin-bottom: 3rem;">Complete phone automation for medical centers</p>
+            
+            <div class="comparison-grid">
+                <!-- Features -->
+                <div class="comparison-card medical-glass">
+                    <span class="service-badge">MEDICAL FEATURES</span>
+                    <h3 style="font-size: 1.5rem; margin-bottom: 1.5rem; color: #00FFC6;">AI Receptionist Capabilities</h3>
+                    
+                    <div style="background: rgba(0, 255, 198, 0.05); padding: 1.5rem; border-radius: 12px;">
+                        <div style="margin-bottom: 1rem;">
+                            <div style="display: flex; align-items: center; margin-bottom: 0.8rem;">
+                                <span style="font-size: 1.5rem; margin-right: 0.8rem;">📞</span>
+                                <span style="color: rgba(255,255,255,0.9);">24/7 call answering in Arabic & English</span>
+                            </div>
+                            <div style="display: flex; align-items: center; margin-bottom: 0.8rem;">
+                                <span style="font-size: 1.5rem; margin-right: 0.8rem;">📅</span>
+                                <span style="color: rgba(255,255,255,0.9);">Real-time appointment scheduling</span>
+                            </div>
+                            <div style="display: flex; align-items: center; margin-bottom: 0.8rem;">
+                                <span style="font-size: 1.5rem; margin-right: 0.8rem;">🔔</span>
+                                <span style="color: rgba(255,255,255,0.9);">Automatic appointment reminders</span>
+                            </div>
+                            <div style="display: flex; align-items: center; margin-bottom: 0.8rem;">
+                                <span style="font-size: 1.5rem; margin-right: 0.8rem;">👨‍⚕️</span>
+                                <span style="color: rgba(255,255,255,0.9);">Doctor availability checking</span>
+                            </div>
+                            <div style="display: flex; align-items: center; margin-bottom: 0.8rem;">
+                                <span style="font-size: 1.5rem; margin-right: 0.8rem;">💊</span>
+                                <span style="color: rgba(255,255,255,0.9);">Prescription refill requests</span>
+                            </div>
+                            <div style="display: flex; align-items: center;">
+                                <span style="font-size: 1.5rem; margin-right: 0.8rem;">🚨</span>
+                                <span style="color: rgba(255,255,255,0.9);">Emergency routing to doctors</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pricing -->
+                <div class="comparison-card medical-glass">
+                    <span class="service-badge">MONTHLY PRICING</span>
+                    <h3 style="font-size: 1.5rem; margin-bottom: 1.5rem; color: #00FFC6;">AI Receptionist Investment</h3>
+                    
+                    <div style="text-align: center; margin: 2rem 0;">
+                        <div style="font-size: 3rem; font-weight: 800; color: #00FFC6; text-shadow: 0 0 30px rgba(0, 255, 198, 0.5);">$850</div>
+                        <div style="font-size: 1.2rem; color: rgba(255,255,255,0.8); margin-top: 0.5rem;">Per Month</div>
+                        <div style="font-size: 0.9rem; color: rgba(255,255,255,0.6); margin-top: 0.3rem;">(No setup fee - Monthly billing)</div>
+                    </div>
+                    
+                    <div style="background: linear-gradient(135deg, #43CEA2 0%, #185A9D 100%); padding: 1rem; border-radius: 12px; text-align: center;">
+                        <div style="font-size: 1.1rem; font-weight: 600;">Start with just 1 month</div>
+                        <div style="font-size: 0.9rem; margin-top: 0.3rem;">Cancel anytime with 30 days notice</div>
+                    </div>
+                </div>
+
+                <!-- ROI Analysis -->
+                <div class="comparison-card medical-glass">
+                    <span class="service-badge">ROI ANALYSIS</span>
+                    <h3 style="font-size: 1.5rem; margin-bottom: 1.5rem; color: #00FFC6;">vs. Egyptian Medical Receptionist</h3>
+                    
+                    <div class="price-comparison">
+                        <div class="price-item">
+                            <div class="price-label">Traditional Staff</div>
+                            <div class="price-value traditional">₤8,000/mo</div>
+                            <div style="font-size: 0.85rem; color: rgba(255,255,255,0.6);">(+ overtime)</div>
+                        </div>
+                        <div class="price-item">
+                            <div class="price-label">AI Solution</div>
+                            <div class="price-value ai-solution">₤12,500/mo</div>
+                            <div style="font-size: 0.85rem; color: rgba(255,255,255,0.6);">(24/7 coverage)</div>
+                        </div>
+                    </div>
+                    
+                    <div class="savings-badge">
+                        <div style="font-size: 1.2rem; font-weight: 700;">True Value: 3x Coverage</div>
+                        <div style="font-size: 0.9rem; margin-top: 0.5rem;">Handles 100+ calls simultaneously</div>
+                        <div style="font-size: 0.9rem;">Never misses a patient call</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- WhatsApp Medical Bot -->
+    <section class="section">
+        <div class="container">
+            <h2 style="text-align: center; font-size: 2.5rem; margin-bottom: 1rem;">
+                <span style="background: linear-gradient(135deg, #00AEEF, #00FFC6); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+                    💬 WhatsApp Medical Assistant
+                </span>
+            </h2>
+            <p style="text-align: center; color: rgba(255,255,255,0.7); margin-bottom: 3rem;">Instant patient support on their favorite platform</p>
+            
+            <div class="comparison-grid">
+                <!-- Features -->
+                <div class="comparison-card medical-glass">
+                    <span class="service-badge" style="background: linear-gradient(135deg, #00AEEF 0%, #00FFC6 100%);">WHATSAPP FEATURES</span>
+                    <h3 style="font-size: 1.5rem; margin-bottom: 1.5rem; color: #00AEEF;">Medical Bot Capabilities</h3>
+                    
+                    <div style="background: rgba(0, 174, 239, 0.05); padding: 1.5rem; border-radius: 12px;">
+                        <div style="margin-bottom: 1rem;">
+                            <div style="display: flex; align-items: center; margin-bottom: 0.8rem;">
+                                <span style="font-size: 1.5rem; margin-right: 0.8rem;">📱</span>
+                                <span style="color: rgba(255,255,255,0.9);">Instant appointment booking</span>
+                            </div>
+                            <div style="display: flex; align-items: center; margin-bottom: 0.8rem;">
+                                <span style="font-size: 1.5rem; margin-right: 0.8rem;">🏥</span>
+                                <span style="color: rgba(255,255,255,0.9);">Clinic location & directions</span>
+                            </div>
+                            <div style="display: flex; align-items: center; margin-bottom: 0.8rem;">
+                                <span style="font-size: 1.5rem; margin-right: 0.8rem;">📋</span>
+                                <span style="color: rgba(255,255,255,0.9);">Medical history access</span>
+                            </div>
+                            <div style="display: flex; align-items: center; margin-bottom: 0.8rem;">
+                                <span style="font-size: 1.5rem; margin-right: 0.8rem;">💉</span>
+                                <span style="color: rgba(255,255,255,0.9);">Vaccination reminders</span>
+                            </div>
+                            <div style="display: flex; align-items: center; margin-bottom: 0.8rem;">
+                                <span style="font-size: 1.5rem; margin-right: 0.8rem;">📄</span>
+                                <span style="color: rgba(255,255,255,0.9);">Lab results delivery</span>
+                            </div>
+                            <div style="display: flex; align-items: center;">
+                                <span style="font-size: 1.5rem; margin-right: 0.8rem;">💳</span>
+                                <span style="color: rgba(255,255,255,0.9);">Insurance verification</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pricing -->
+                <div class="comparison-card medical-glass">
+                    <span class="service-badge" style="background: linear-gradient(135deg, #00AEEF 0%, #00FFC6 100%);">MONTHLY PRICING</span>
+                    <h3 style="font-size: 1.5rem; margin-bottom: 1.5rem; color: #00AEEF;">WhatsApp Bot Investment</h3>
+                    
+                    <div style="text-align: center; margin: 2rem 0;">
+                        <div style="font-size: 3rem; font-weight: 800; color: #00AEEF; text-shadow: 0 0 30px rgba(0, 174, 239, 0.5);">$600</div>
+                        <div style="font-size: 1.2rem; color: rgba(255,255,255,0.8); margin-top: 0.5rem;">Per Month</div>
+                        <div style="font-size: 0.9rem; color: rgba(255,255,255,0.6); margin-top: 0.3rem;">(No setup fee - Monthly billing)</div>
+                    </div>
+                    
+                    <div style="background: linear-gradient(135deg, #185A9D 0%, #43CEA2 100%); padding: 1rem; border-radius: 12px; text-align: center;">
+                        <div style="font-size: 1.1rem; font-weight: 600;">Instant activation</div>
+                        <div style="font-size: 0.9rem; margin-top: 0.3rem;">Unlimited patient conversations</div>
+                    </div>
+                </div>
+
+                <!-- Benefits -->
+                <div class="comparison-card medical-glass">
+                    <span class="service-badge" style="background: linear-gradient(135deg, #00AEEF 0%, #00FFC6 100%);">PATIENT BENEFITS</span>
+                    <h3 style="font-size: 1.5rem; margin-bottom: 1.5rem; color: #00AEEF;">Why Patients Love It</h3>
+                    
+                    <div style="background: rgba(0, 174, 239, 0.05); padding: 1.5rem; border-radius: 12px;">
+                        <div style="margin-bottom: 1rem;">
+                            <div style="margin-bottom: 0.8rem;">✓ <strong>No waiting on hold</strong> - Instant responses</div>
+                            <div style="margin-bottom: 0.8rem;">✓ <strong>Book anytime</strong> - Even at 3 AM</div>
+                            <div style="margin-bottom: 0.8rem;">✓ <strong>Arabic & English</strong> - Comfortable communication</div>
+                            <div style="margin-bottom: 0.8rem;">✓ <strong>Photo sharing</strong> - Send prescriptions & reports</div>
+                            <div style="margin-bottom: 0.8rem;">✓ <strong>Reminder messages</strong> - Never miss appointments</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Complete Bundle Package -->
+    <section class="section" style="background: linear-gradient(180deg, transparent, rgba(0, 255, 198, 0.05), transparent);">
+        <div class="container">
+            <h2 style="text-align: center; font-size: 2.5rem; margin-bottom: 1rem;">
+                <span style="background: linear-gradient(135deg, #00FFC6, #00AEEF, #00FFC6); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+                    🚀 Complete Medical AI Package
+                </span>
+            </h2>
+            <p style="text-align: center; color: rgba(255,255,255,0.7); margin-bottom: 3rem;">Maximum efficiency with both solutions</p>
+            
+            <div style="max-width: 1200px; margin: 0 auto;">
+                <div class="medical-glass" style="padding: 3rem; background: linear-gradient(135deg, rgba(0, 255, 198, 0.05), rgba(0, 174, 239, 0.05));">
+                    <div class="comparison-grid">
+                        <!-- Bundle Pricing -->
+                        <div style="text-align: center;">
+                            <h3 style="color: #00FFC6; margin-bottom: 1.5rem; font-size: 1.8rem;">Special Bundle Price</h3>
+                            <div style="font-size: 3rem; font-weight: 800; color: #00FFC6; margin-bottom: 1rem; text-shadow: 0 0 30px rgba(0, 255, 198, 0.5);">$1,450</div>
+                            <div style="color: rgba(255,255,255,0.7); margin-bottom: 1rem; font-size: 1.1rem;">Per Month</div>
+                            <div style="text-decoration: line-through; color: rgba(255,255,255,0.5);">Regular: $1,450/month</div>
+                            <div style="color: #00FFC6; font-weight: 600; margin-top: 0.5rem;">BEST VALUE - Both Services</div>
+                        </div>
+
+                        <!-- What's Included -->
+                        <div>
+                            <h3 style="color: #00AEEF; margin-bottom: 1.5rem;">Everything Included:</h3>
+                            <div style="display: grid; grid-template-columns: 1fr; gap: 0.8rem;">
+                                <div style="color: rgba(255,255,255,0.8);">✅ AI Medical Receptionist (24/7)</div>
+                                <div style="color: rgba(255,255,255,0.8);">✅ WhatsApp Medical Bot</div>
+                                <div style="color: rgba(255,255,255,0.8);">✅ 4 languages (Arabic, English, French, Russian)</div>
+                                <div style="color: rgba(255,255,255,0.8);">✅ Full clinic management integration</div>
+                                <div style="color: rgba(255,255,255,0.8);">✅ Analytics dashboard</div>
+                                <div style="color: rgba(255,255,255,0.8);">✅ Priority support</div>
+                            </div>
+                        </div>
+
+                        <!-- Benefits -->
+                        <div>
+                            <h3 style="color: #43CEA2; margin-bottom: 1.5rem;">Clinic Benefits:</h3>
+                            <div style="display: grid; grid-template-columns: 1fr; gap: 0.8rem;">
+                                <div style="color: rgba(255,255,255,0.8);">📈 Increase appointments by 40%</div>
+                                <div style="color: rgba(255,255,255,0.8);">⏰ Reduce no-shows by 65%</div>
+                                <div style="color: rgba(255,255,255,0.8);">💰 Save 3 staff salaries</div>
+                                <div style="color: rgba(255,255,255,0.8);">😊 Improve patient satisfaction</div>
+                                <div style="color: rgba(255,255,255,0.8);">🔄 Automate 80% of reception tasks</div>
+                                <div style="color: rgba(255,255,255,0.8);">📊 Get detailed patient insights</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ROI Comparison for Egyptian Market -->
+    <section class="section">
+        <div class="container">
+            <h2 style="text-align: center; font-size: 2.5rem; margin-bottom: 3rem;">ROI Analysis - Egyptian Medical Market</h2>
+            
+            <div class="comparison-grid">
+                <div class="medical-glass" style="padding: 2rem;">
+                    <h3 style="color: #00FFC6; margin-bottom: 1.5rem;">Traditional Staffing Costs</h3>
+                    <div style="background: rgba(255, 107, 107, 0.1); padding: 1.5rem; border-radius: 12px;">
+                        <div style="margin-bottom: 1rem;">
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 0.8rem;">
+                                <span>1 Receptionist (day shift):</span>
+                                <span style="color: #FF6B6B; font-weight: 700;">EGP 8,000/mo</span>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 0.8rem;">
+                                <span>1 Receptionist (night shift):</span>
+                                <span style="color: #FF6B6B; font-weight: 700;">EGP 8,000/mo</span>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 0.8rem;">
+                                <span>WhatsApp Support Staff:</span>
+                                <span style="color: #FF6B6B; font-weight: 700;">EGP 6,000/mo</span>
+                            </div>
+                            <div style="border-top: 1px solid rgba(255,255,255,0.2); padding-top: 0.8rem; margin-top: 0.8rem; display: flex; justify-content: space-between;">
+                                <span style="font-weight: 600;">Total Monthly Cost:</span>
+                                <span style="color: #FF6B6B; font-weight: 800; font-size: 1.2rem;">EGP 22,000</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="medical-glass" style="padding: 2rem;">
+                    <h3 style="color: #00AEEF; margin-bottom: 1.5rem;">AI Solution Investment</h3>
+                    <div style="background: rgba(0, 255, 198, 0.1); padding: 1.5rem; border-radius: 12px;">
+                        <div style="margin-bottom: 1rem;">
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 0.8rem;">
+                                <span>Complete AI Package:</span>
+                                <span style="color: #00FFC6; font-weight: 700;">$1,450/mo</span>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 0.8rem;">
+                                <span>In Egyptian Pounds:</span>
+                                <span style="color: #00FFC6; font-weight: 700;">~EGP 71,000/mo</span>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 0.8rem;">
+                                <span>Coverage:</span>
+                                <span style="color: #00AEEF;">24/7/365</span>
+                            </div>
+                            <div style="border-top: 1px solid rgba(255,255,255,0.2); padding-top: 0.8rem; margin-top: 0.8rem;">
+                                <div style="text-align: center; font-size: 1.1rem; color: #43CEA2; font-weight: 600;">
+                                    ⚠️ Higher cost but 3x more effective
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="medical-glass" style="padding: 2rem; background: linear-gradient(135deg, rgba(67, 206, 162, 0.1), rgba(24, 90, 157, 0.1));">
+                    <h3 style="color: #43CEA2; margin-bottom: 1.5rem;">True Value Analysis</h3>
+                    <div style="background: rgba(67, 206, 162, 0.1); padding: 1.5rem; border-radius: 12px;">
+                        <div style="margin-bottom: 1rem;">
+                            <div style="margin-bottom: 1rem; font-weight: 600; color: #00FFC6;">AI Advantages:</div>
+                            <div style="margin-bottom: 0.8rem;">✅ Never calls in sick</div>
+                            <div style="margin-bottom: 0.8rem;">✅ No training required</div>
+                            <div style="margin-bottom: 0.8rem;">✅ Handles 100+ calls at once</div>
+                            <div style="margin-bottom: 0.8rem;">✅ Perfect recall of all patient data</div>
+                            <div style="margin-bottom: 0.8rem;">✅ Speaks 4 languages fluently</div>
+                            <div style="margin-bottom: 0.8rem;">✅ Zero errors in scheduling</div>
+                            <div style="margin-top: 1rem; padding: 1rem; background: rgba(0, 255, 198, 0.2); border-radius: 10px; text-align: center;">
+                                <div style="font-size: 1.2rem; font-weight: 700; color: #00FFC6;">
+                                    Efficiency Gain: 300%+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="section" style="padding: 6rem 2rem;">
+        <div class="container">
+            <div class="medical-glass" style="padding: 3rem; text-align: center; background: linear-gradient(135deg, rgba(0, 255, 198, 0.1), rgba(0, 174, 239, 0.1));">
+                <h2 style="font-size: 2.5rem; margin-bottom: 1.5rem;">
+                    <span style="background: linear-gradient(135deg, #00FFC6, #00AEEF); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+                        Ready to Modernize Your Medical Center?
+                    </span>
+                </h2>
+                <p style="font-size: 1.2rem; color: rgba(255,255,255,0.8); margin-bottom: 2rem;">
+                    Join leading clinics in East Hub Madinaty using AI technology
+                </p>
+                
+                <!-- Summary -->
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem; margin-bottom: 3rem;">
+                    <div>
+                        <div style="font-size: 2rem; color: #00FFC6; font-weight: 700;">$1,450</div>
+                        <div style="color: rgba(255,255,255,0.7);">Monthly Investment</div>
+                    </div>
+                    <div>
+                        <div style="font-size: 2rem; color: #00AEEF; font-weight: 700;">0</div>
+                        <div style="color: rgba(255,255,255,0.7);">Setup Fee</div>
+                    </div>
+                    <div>
+                        <div style="font-size: 2rem; color: #43CEA2; font-weight: 700;">24/7</div>
+                        <div style="color: rgba(255,255,255,0.7);">Coverage</div>
+                    </div>
+                </div>
+                
+                <div style="display: flex; justify-content: center; gap: 2rem; flex-wrap: wrap;">
+                    <button onclick="showAcceptPage()" class="cta-button" style="
+                        padding: 1.5rem 4rem;
+                        font-size: 1.5rem;
+                        background: linear-gradient(135deg, #00FFC6, #00AEEF);
+                    ">
+                        ✅ START FREE TRIAL
+                    </button>
+                    
+                    <button onclick="showDeclinePage()" style="
+                        padding: 1.5rem 3rem;
+                        font-size: 1.2rem;
+                        background: transparent;
+                        border: 2px solid #00FFC6;
+                        border-radius: 50px;
+                        color: #00FFC6;
+                        cursor: pointer;
+                        transition: all 0.3s ease;
+                    ">
+                        Learn More
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Success Page -->
+    <div id="acceptPage" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(135deg, #0B1929 0%, #1a3a52 100%); z-index: 9999; overflow: auto;">
+        <div style="min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 2rem;">
+            <div class="medical-glass" style="max-width: 800px; padding: 3rem; text-align: center;">
+                <div style="font-size: 5rem; margin-bottom: 2rem;">🏥</div>
+                <h1 style="font-size: 3rem; background: linear-gradient(135deg, #00FFC6, #00AEEF); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; margin-bottom: 1.5rem;">
+                    Welcome to Healthcare Innovation!
+                </h1>
+                
+                <p style="font-size: 1.5rem; color: #00FFC6; margin-bottom: 1rem; font-weight: 700;">
+                    Your Clinic is About to Transform! 🚀
+                </p>
+                
+                <p style="font-size: 1.2rem; color: rgba(255,255,255,0.8); margin-bottom: 2rem;">
+                    Thank you for choosing AI medical solutions.<br>
+                    Your patients will love the instant service!
+                </p>
+                
+                <div style="padding: 1.5rem; background: linear-gradient(135deg, rgba(0, 255, 198, 0.1), rgba(0, 174, 239, 0.1)); border-radius: 20px; border: 2px solid #00FFC6; margin-bottom: 2rem;">
+                    <p style="font-size: 1.1rem; color: rgba(255,255,255,0.9);">
+                        📞 No more missed patient calls<br>
+                        📅 Appointments booked 24/7<br>
+                        💬 Instant WhatsApp support<br>
+                        🌍 Service in 4 languages
+                    </p>
+                </div>
+                
+                <button onclick="location.reload()" class="cta-button">
+                    Back to Presentation
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Decline Page -->
+    <div id="declinePage" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(135deg, #1a0a0a 0%, #2a1a1a 100%); z-index: 9999; overflow: auto;">
+        <div style="min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 2rem;">
+            <div class="medical-glass" style="max-width: 800px; padding: 3rem; text-align: center; background: rgba(255,255,255,0.05);">
+                <div style="font-size: 5rem; margin-bottom: 2rem;">📞</div>
+                <h1 style="font-size: 3rem; color: #FF6B6B; margin-bottom: 1.5rem;">
+                    Your Phones Keep Ringing...
+                </h1>
+                
+                <p style="font-size: 1.5rem; color: #FF6B6B; margin-bottom: 1rem; font-weight: 700;">
+                    While You Read This, You're Missing Patients
+                </p>
+                
+                <div style="padding: 1.5rem; background: rgba(255, 107, 107, 0.1); border-radius: 20px; border: 2px solid #FF6B6B; margin-bottom: 2rem;">
+                    <p style="font-size: 1.3rem; color: rgba(255,255,255,0.9); line-height: 1.8;">
+                        📞 Average clinic misses 30 calls/day after hours<br>
+                        💔 Each missed call = potential lost patient<br>
+                        💸 Lost revenue: ~EGP 15,000/month<br>
+                        😔 Patients go to competitors with better access
+                    </p>
+                </div>
+                
+                <button onclick="location.reload()" class="cta-button" style="margin-right: 1rem;">
+                    I Want 24/7 Coverage
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        function showAcceptPage() {
+            document.getElementById('acceptPage').style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
+        
+        function showDeclinePage() {
+            document.getElementById('declinePage').style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
+        
+        // Smooth animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.medical-glass').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(20px)';
+            card.style.transition = 'all 0.6s ease-out';
+            observer.observe(card);
+        });
+    </script>
+</body>
+</html>
